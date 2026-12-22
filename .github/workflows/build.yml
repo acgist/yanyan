@@ -1,0 +1,22 @@
+name: build
+on:
+  push:
+    branches: [master]
+jobs:
+  yanyan:
+    name: Build yanyan
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Install dev
+        run: |
+          sudo apt -y update
+          sudo apt -y install cmake gcc-14 g++-14
+      - name: Deploy yanyan
+        run: |
+          mkdir build
+          cd build
+          cmake .. -DCMAKE_BUILD_TYPE=Release -DENABLE_YANYAN_TEST=ON -DCMAKE_CXX_COMPILER=/usr/bin/g++-14
+          make -j2
+          sudo make install

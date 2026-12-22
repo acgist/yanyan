@@ -1,0 +1,42 @@
+/**
+ * https://learn.microsoft.com/zh-cn/windows/win32/menurc/versioninfo-resource
+ */
+#pragma code_page(65001)
+
+#include <verrsrc.h>
+
+IDI_ICON1 ICON "favicon.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     YANYAN_VERSION_COMMA
+PRODUCTVERSION  YANYAN_VERSION_COMMA
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+#if YANYAN_DEBUG
+FILEFLAGS       VS_FF_DEBUG
+#else
+FILEFLAGS       0x0L
+#endif
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName",      "acgist"
+            VALUE "FileDescription",  "燕燕"
+            VALUE "FileVersion",      YANYAN_VERSION
+            VALUE "InternalName",     "燕燕"
+            VALUE "LegalCopyright",   "Copyright © 2026 acgist.com. All Rights Reserved."
+            VALUE "LegalTrademarks",  "yanyan"
+            VALUE "OriginalFilename", "yanyan-server.exe"
+            VALUE "ProductName",      "燕燕"
+            VALUE "ProductVersion",   YANYAN_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 0x04B0
+    END
+END
